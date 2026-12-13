@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>¡¡FeLiZ NaViDaD!!</title>
+<style type="text/css">
+body {
+  margin: 0px; 
+  background-color: #000033;
+  color: #FFFFFF; 
+  font-family: "Comic Sans MS", Arial;
+  text-align: center;}
+/*foquitos*/
+#luces, #luces2 {
+  font-size:22px;
+  letter-spacing:6px;
+  padding:5px; 
+  white-space:nowrap;
+  overflow:hidden; 
+} 
+#titulo {
+	font-size: 56px;
+	margin: 20px 0px 10px 0px;
+}
+.aviso {
+  font-size: 22px;
+  color: yellow;
+  text-shadow: 2px 2px 0px red;
+  margin: 10px;
+}
+.boton {
+  display: inline-block;
+  padding: 15px 25px;
+  margin: 10px;
+  background-color: #009900;
+  border: 5px solid #66FF66;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.boton:hover { background-color:#00CC00; }
+
+</style>
+<!--nieve ******-->
+<script type="text/javascript">
+var snowmax=30
+var snowcolor="#FFFFFF"
+var snowletter="*" 
+var snow=new Array()
+var marginbottom
+var marginright
+function initsnow() {
+	marginbottom=document.documentElement.clientHeight
+	marginright=document.documentElement.clientWidth-30
+	for (i=0;i<snowmax;i++) {
+		snow[i]=document.createElement("div")
+		snow[i].innerHTML=snowletter
+		snow[i].style.position="fixed"
+		snow[i].style.color=snowcolor
+		snow[i].style.fontSize=Math.floor(14+Math.random()*20)+"px"
+		snow[i].style.zIndex="10"
+		document.body.appendChild(snow[i])
+		snow[i].posx=Math.random()*marginright
+		snow[i].posy=Math.random()*marginbottom
+		snow[i].sink=1+Math.random()*2  
+		snow[i].crds=Math.random()*6
+	}
+	setInterval("movesnow()",40)
+}
+function movesnow() {
+	for (i=0;i<snowmax;i++) {
+		snow[i].posy+=snow[i].sink
+		snow[i].crds+=0.03
+		if (snow[i].posy>marginbottom) {
+			snow[i].posy=-20
+			snow[i].posx=Math.random()*marginright
+		}
+		snow[i].style.top=snow[i].posy+"px"
+		snow[i].style.left=snow[i].posx+Math.sin(snow[i].crds)*20+"px"
+	}
+} 
+</script></head> 
+<body onload="todo()">
+<audio id="musica" src="felix_navidad.mp3" loop></audio>
+<div id="luces"></div>
+<marquee bgcolor="#CC0000" scrollamount="6" style="color:yellow; font-size:18px; font-weight:bold; padding:5px; border:3px ridge #FFCC00;">
+&#9733; &iexcl;&iexcl;Feliz navidad y prospero ano nuevo!! &#9733; &iexcl;&iexcl;Que santa te traiga muchos regalos!! &#9733;</marquee>
+<h1 id="titulo">&iexcl;&iexcl;FeLiZ NaViDaD!!</h1>
+<script type="text/javascript">
+//titulo arcoiris :3
+var colorsitos = new Array("red", "orange", "yellow", "lime", "#00CCFF", "#CC66FF");
+var paso = 0;
+
+function arcoiris() {
+  var txt = "¡¡FeLiZ NaViDaD!!";
+  var html = "";
+  for (var i = 0; i < txt.length; i++) {
+    html = html + '<font color="' + colorsitos[(i + paso) % colorsitos.length] + '">' + txt.charAt(i) + '</font>';
+  }
+  document.getElementById("titulo").innerHTML = html; 
+  paso++;
+}
+</script>
+<div class="aviso">*** Esta sorpresa es <span class="blink">ESPECIALMENTE</span> para ti ***</div>
+
+<!--dibujo edd-->
+<table align="center" border="8" bordercolor="#FFCC00" bgcolor="#FFFFFF" cellpadding="10" cellspacing="0">
+<tr>
+<td><a href="Intercambio.png" target="_blank"><img src="Intercambio.png" width="450" border="0"></a></td>
+</tr>
+</table>
+<div class="aviso">
+<span class="blink">vvv</span> &iexcl;&iexcl;DESCARGALA AQUI!! <span class="blink">vvv</span>
+</div>
+ 
+<a href="Intercambio.png" download class="boton" onclick="musica()">&#9733; HAZ CLIC PARA DESCARGAR &#9733;</a>
+<br><br>
+<font size="2" color="#FF66FF">100% GRATIS - sin virus!!</font>
+<br /><br />
+<marquee behavior="alternate" scrollamount="4" bgcolor="#006600">&#9733; jo jo jo feliz navidad jo jo jo &#9733;</marquee>
+<!--mas lucecitas-->
+<div id="luces2"></div>
+<div>Hecho con &hearts;</div>  
+<script type="text/javascript">
+function parpadear() {
+  var spans = document.getElementsByTagName("span");
+  for (var i = 0; i < spans.length; i++) {
+    if (spans[i].className == "blink") {
+      if (spans[i].style.visibility == "hidden") {
+        spans[i].style.visibility = "visible";
+      }
+      else {
+        spans[i].style.visibility = "hidden";
+      }
+    }
+  } 
+}
+
+function todo() {
+  arcoiris();
+  luces(); 
+  initsnow();
+  setInterval(arcoiris, 150);
+  //setInterval(arcoiris, 50);
+  setInterval(luces, 500); 
+  setInterval(parpadear, 500);
+}
+//mas foquitos
+var focos = ['red', 'lime', 'yellow', '#00ccff'];
+var f2 = 0;
+function luces() {
+  var cuantos = Math.floor(document.body.clientWidth / 28);
+  var cosa = '';
+  for (var i = 0; i < cuantos; i++) {
+    cosa += '<font color="' + focos[(i + f2) % focos.length] + '">&#9679;</font>';
+  }
+  document.getElementById('luces').innerHTML = cosa;
+  document.getElementById('luces2').innerHTML = cosa; 
+  f2++;
+}
+//musiquita mamona
+function musica() {
+  var m = document.getElementById("musica");
+  if (m.paused) {
+    m.play(); 
+  }
+}
+ //tengo sueño zzz
+ //si alguien lee esto me voy a matar real 
+</script></body></html>
+ 
